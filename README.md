@@ -1,289 +1,191 @@
-# 📊 Vendor Performance Analytics Dashboard
+# Vendor Performance Analytics
 
-## 📌 Project Overview
+An end-to-end data analytics project that studies vendor sales, purchases, inventory, and profitability using Python, SQL, SQLite, and Power BI.
 
-The Vendor Performance Analytics Dashboard is an end-to-end data analytics project that analyzes vendor performance, inventory, sales, and profitability to help businesses make better purchasing and inventory decisions.
+## Project Overview
 
-The project follows a complete analytics workflow starting from raw business data, SQL-based data processing, Python-based exploratory data analysis, and finally Power BI dashboard development for interactive business reporting.
+This project analyzes vendor and brand performance to help businesses make better purchasing and inventory decisions.
 
----
+It includes:
+- Raw data ingestion into SQLite
+- SQL-based vendor-level data aggregation
+- Data cleaning and exploratory data analysis using Python
+- Vendor profitability and inventory metrics
+- Power BI dashboard and business reporting
 
-## 🎯 Business Problem
+## Project Workflow
 
-Retail companies purchase products from multiple vendors and sell them to customers. Poor vendor selection, inefficient inventory management, and lack of profitability analysis can negatively impact business performance.
+Raw CSV files → SQLite database → SQL aggregation → Python data cleaning and EDA → Power BI dashboard → Business insights
 
-This project helps answer important business questions such as:
+## Tech Stack
 
-- Which vendors contribute the highest sales?
-- Which vendors generate the highest gross profit?
-- Which brands are underperforming?
-- Does bulk purchasing improve profitability?
-- How efficiently is inventory being utilized?
-- Which vendors should receive more purchase orders?
+- Python
+- SQL and SQLite
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Jupyter Notebook
+- Power BI
+- Git and GitHub
 
----
+## Repository Structure
 
-# 🏗 Project Workflow
-
-Raw CSV Files
-
-↓
-
-SQLite Database
-
-↓
-
-SQL Data Extraction & Aggregation
-
-↓
-
-Python
-
-↓
-
-Exploratory Data Analysis (EDA)
-
-↓
-
-Data Cleaning & Business Analysis
-
-↓
-
-Power BI Dashboard
-
-↓
-
-Business Insights & Reporting
-
----
-
-# 📂 Project Structure
-
-```
+```text
 Vendor-Performance-Analytics/
-
 │
-├── ingestion_db.py                  # Loads CSV files into SQLite database
-├── get_vendor_summary.py            # SQL aggregation and summary generation
-├── Exploratory Data Analysis.ipynb  # Data exploration and cleaning
+├── data/                              # Downloaded raw CSV files (not tracked by Git)
+├── logs/                              # Execution logs
+├── ingestion_db.py                    # Loads CSV files into SQLite
+├── get_vendor_summary.py              # Creates vendor summary using SQL
+├── Exploratory Data Analysis.ipynb
 ├── Vendor Performance Analysis.ipynb
-├── vendor_sales_summary.csv         # Processed dataset
-├── vendor_performance.pbix          # Power BI Dashboard
+├── vendor_sales_summary.csv           # Processed summary dataset
+├── vendor_performance.pbix            # Power BI dashboard
 ├── Vendor Performance Report.pdf
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
----
+## Dataset
 
-# 🛠 Technologies Used
+The raw dataset is hosted on Kaggle:
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Data Processing |
-| SQLite | Local Relational Database |
-| SQL | Data Extraction & Aggregation |
-| Pandas | Data Cleaning & Manipulation |
-| NumPy | Numerical Operations |
-| Jupyter Notebook | Exploratory Data Analysis |
-| Power BI | Dashboard Development |
-| Git | Version Control |
-| GitHub | Project Hosting |
+**Dataset:** [Vendor Performance Analysis – Kaggle](https://www.kaggle.com/datasets/harshmadhavan/vendor-performance-analysis)
 
----
+The project uses these six main CSV files:
 
-# 📊 Dataset
+- `begin_inventory.csv`
+- `end_inventory.csv`
+- `purchases.csv`
+- `purchase_prices.csv`
+- `sales.csv`
+- `vendor_invoice.csv`
 
-The project works on retail business datasets including:
+The raw CSV files are not stored in this GitHub repository because of their large size. Download them by following the setup instructions below.
 
-- Beginning Inventory
-- Ending Inventory
-- Purchases
-- Purchase Prices
-- Vendor Invoices
-- Sales
+## Setup and Installation
 
----
-
-# 🔍 Data Processing
-
-The project follows these steps:
-
-### 1. Data Ingestion
-
-- Import raw CSV files
-- Load data into SQLite database
-- Validate tables
-
----
-
-### 2. SQL Processing
-
-- Explore datasets
-- Join multiple tables
-- Aggregate vendor-level information
-- Generate summary table
-
----
-
-### 3. Exploratory Data Analysis
-
-Performed using Python.
-
-Tasks include:
-
-- Missing value analysis
-- Duplicate detection
-- Data type validation
-- Outlier detection
-- Summary statistics
-- Distribution analysis
-
----
-
-### 4. Data Cleaning
-
-- Handle missing values
-- Remove duplicate records
-- Standardize column names
-- Convert data types
-- Prepare analytical dataset
-
----
-
-### 5. Business Analysis
-
-The project evaluates:
-
-- Vendor Performance
-- Gross Profit
-- Sales Performance
-- Purchase Contribution
-- Inventory Turnover
-- Brand Performance
-
----
-
-### 6. Dashboard Development
-
-Interactive Power BI dashboard including:
-
-- KPI Cards
-- Sales Trends
-- Vendor Comparison
-- Profit Analysis
-- Inventory Analysis
-- Filters & Slicers
-
----
-
-# 📈 Key Performance Indicators (KPIs)
-
-- Total Sales
-- Total Purchase Cost
-- Gross Profit
-- Profit Margin
-- Vendor Contribution
-- Inventory Value
-- Inventory Turnover
-- Top Vendors
-- Underperforming Brands
-
----
-
-# 💼 Business Insights
-
-The dashboard enables management to:
-
-- Identify top-performing vendors
-- Detect low-performing brands
-- Optimize purchasing strategy
-- Reduce inventory holding costs
-- Improve profitability
-- Support data-driven decision making
-
----
-
-# 🚀 How to Run
-
-### Clone Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/dhanushmuppidi06/Vendor-Performance-Analytics.git
-```
-
-### Navigate
-
-```bash
 cd Vendor-Performance-Analytics
 ```
 
-### Install Dependencies
+### 2. Create a virtual environment (recommended)
 
 ```bash
-pip install pandas numpy matplotlib jupyter
+python -m venv venv
 ```
 
-### Execute
+Activate it on Windows:
 
-1. Run `ingestion_db.py`
-2. Run `get_vendor_summary.py`
-3. Open `Exploratory Data Analysis.ipynb`
-4. Open `Vendor Performance Analysis.ipynb`
-5. Open `vendor_performance.pbix`
-
----
-
-# 📷 Dashboard Preview
-
-> Add screenshots of your Power BI dashboard here.
-
-Example:
-
-```
-dashboard.png
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-```markdown
-![Dashboard](images/dashboard.png)
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
----
+### 4. Download the raw dataset
 
-# 📚 Skills Demonstrated
+Create the data directory:
 
-- SQL
-- Python
-- SQLite
-- Pandas
-- NumPy
-- Data Cleaning
-- Exploratory Data Analysis
-- Business Analytics
-- Power BI
-- Data Visualization
-- ETL Workflow
+```powershell
+New-Item -ItemType Directory -Force data
+```
 
----
+Install the Kaggle CLI:
 
-# 🔮 Future Improvements
+```bash
+python -m pip install kaggle
+```
 
-- Automated ETL pipeline
-- Demand forecasting using Machine Learning
-- Predictive dashboards
-- Cloud database integration
-- Scheduled Power BI refresh
-- Real-time reporting
+Authenticate with your own Kaggle account. You can use:
 
----
+```bash
+kaggle auth login
+```
 
-# 👨‍💻 Author
+Alternatively, configure your personal Kaggle API access token as described in the [Kaggle CLI authentication guide](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md#authentication).
+
+Download and extract the dataset into the `data` directory:
+
+```bash
+kaggle datasets download -d harshmadhavan/vendor-performance-analysis -p data --unzip
+```
+
+After extraction, check that the six required CSV files are present inside `data/`.
+
+**Important:** Never upload your Kaggle API token or credentials to GitHub. Each person must authenticate using their own Kaggle account.
+
+You can also download the dataset from the Kaggle link above using a browser and extract the CSV files into the `data/` directory.
+
+### 5. Create the SQLite database
+
+Run:
+
+```bash
+python ingestion_db.py
+```
+
+This reads the CSV files from `data/` and creates `inventory.db` with the corresponding tables.
+
+### 6. Generate the vendor summary
+
+Run:
+
+```bash
+python get_vendor_summary.py
+```
+
+This performs SQL joins and aggregations across the purchase, sales, price, and invoice tables. It then calculates additional metrics, including:
+
+- Gross Profit
+- Profit Margin
+- Stock Turnover
+- Sales-to-Purchase Ratio
+
+The resulting vendor summary is stored in the SQLite database as `vendor_sales_summary`.
+
+### 7. Explore the data
+
+Open and run:
+
+- `Exploratory Data Analysis.ipynb`
+- `Vendor Performance Analysis.ipynb`
+
+Make sure the database has been generated before running notebook cells that query it.
+
+### 8. Open the Power BI dashboard
+
+Open `vendor_performance.pbix` using Power BI Desktop.
+
+If Power BI requests a data source that is stored locally, update the source path to the corresponding file on your computer.
+
+## Key Business Metrics
+
+- Total Sales
+- Total Purchase Dollars
+- Gross Profit
+- Profit Margin
+- Vendor Contribution
+- Inventory Turnover
+- Brand Performance
+
+## Business Objectives
+
+- Identify top-performing vendors
+- Compare sales and purchase performance
+- Understand vendor and brand profitability
+- Identify inventory inefficiencies
+- Support better purchasing decisions
+
+## Author
 
 **Dhanush Reddy**
 
-GitHub: https://github.com/dhanushmuppidi06
-
-LinkedIn: *(Add your LinkedIn profile here)*
-
----
-
-# ⭐ If you found this project useful, please consider giving it a star!
+GitHub: [dhanushmuppidi06](https://github.com/dhanushmuppidi06)
