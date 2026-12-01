@@ -1,0 +1,25 @@
+
+# Raw datasets
+data/
+
+# SQLite database
+inventory.db
+
+# Logs
+logs/*.log
+
+# Backup files
+backup/
+
+# Kaggle credentials
+.kaggle/
+access_token
+kaggle.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
